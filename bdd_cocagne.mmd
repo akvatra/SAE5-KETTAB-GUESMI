@@ -1,0 +1,102 @@
+erDiagram
+    STRUCTURE ||--o{ SAISON : definit
+    STRUCTURE ||--o{ CLIENT : possede
+    STRUCTURE ||--o{ POINT_DEPOT : gere
+    STRUCTURE ||--o{ TOURNEE : organise
+    STRUCTURE ||--o{ PRODUIT : vend
+
+    CLIENT ||--o{ ADHESION : souscrit
+    CLIENT ||--o{ ABONNEMENT : possede
+    CLIENT ||--o{ REGLEMENT : effectue
+
+    TOURNEE ||--o{ TOURNEE_DEPOT : dessert
+    POINT_DEPOT ||--o{ TOURNEE_DEPOT : "est desservi par"
+
+    PRODUIT ||--o{ FORMULE : "vendu en"
+    FORMULE ||--o{ ABONNEMENT : "souscrite via"
+    TOURNEE_DEPOT ||--o{ ABONNEMENT : "retrait sur"
+    ABONNEMENT ||--o{ LIVRAISON : genere
+
+    STRUCTURE {
+        int id PK
+        string nom
+        string siret
+        bool assujettie_tva
+    }
+    SAISON {
+        int id PK
+        int structure_id FK
+        string libelle
+        date debut
+        date fin
+    }
+    CLIENT {
+        int id PK
+        int structure_id FK
+        string nom
+        string email
+        string categorie
+        bool dispense_adhesion
+    }
+    ADHESION {
+        int id PK
+        int client_id FK
+        string type
+        decimal montant
+        date debut
+        date fin
+    }
+    POINT_DEPOT {
+        int id PK
+        int structure_id FK
+        string nom
+        string adresse
+        string categorie
+        int capacite_max
+    }
+    TOURNEE {
+        int id PK
+        int structure_id FK
+        string code
+        int jour_livraison
+    }
+    TOURNEE_DEPOT {
+        int id PK
+        int tournee_id FK
+        int point_depot_id FK
+        int ordre
+    }
+    PRODUIT {
+        int id PK
+        int structure_id FK
+        string nom
+        string unite
+        decimal prix
+    }
+    FORMULE {
+        int id PK
+        int produit_id FK
+        string frequence
+    }
+    ABONNEMENT {
+        int id PK
+        int client_id FK
+        int formule_id FK
+        int tournee_depot_id FK
+        date debut
+        date fin
+        string statut
+    }
+    LIVRAISON {
+        int id PK
+        int abonnement_id FK
+        date date_prevue
+        string statut
+    }
+    REGLEMENT {
+        int id PK
+        int client_id FK
+        decimal montant
+        string mode
+        date date_reglement
+    }
